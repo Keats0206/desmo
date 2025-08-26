@@ -1,103 +1,135 @@
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { ClipboardList, CreditCard, Clock } from "lucide-react";
+import { Footer } from "@/components/Footer";
+import { TestimonialSection } from "@/components/TestimonialSection";
+
+interface Feature {
+  image: React.ReactNode;
+  title: string;
+  subtitle: string;
+  description: string;
+}
+
+interface HowItWorks {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+  color: string;
+}
+
+const howItWorks: HowItWorks[] = [
+  {
+    icon: <CreditCard className="w-8 h-8 opacity-50" />,
+    title: "Subscribe",
+    description: "Subscribe to a plan & request as many designs as you’d like.",
+    color: "bg-yellow-900/20"
+  },
+  {
+    icon: <ClipboardList className="w-8 h-8 opacity-50" />,
+    title: "Request",
+    description: "Request whatever you'd like, from mobile apps to logos, presentations and more.",
+    color: "bg-sky-200"
+  },
+  {
+    icon: <Clock className="w-8 h-8 opacity-50" />,
+    title: "Receive",
+    description: "Receive your design within two business days on average.",
+    color: "bg-gray-200"
+  }
+];
+
+const features: Feature[] = [
+  {
+    image: <Image src="/design1.png" alt="Async design workflow" width={1200} height={600} />,
+    title: "Async. No Calls.",
+    subtitle: "Designs without the meetings",
+    description: "Submit requests and get updates all through your portal. No calls required."
+  },
+  {
+    image: <Image src="/design2.png" alt="Fast design turnaround" width={1200} height={600} />,
+    title: "48-Hour Turnarounds",
+    subtitle: "Fast and reliable delivery",
+    description: "Receive a meaningful first version of your design within two business days."
+  },
+  {
+    image: <Image src="/design3.png" alt="Dedicated designer with network" width={1200} height={600} />,
+    title: "Lead Designer + Network",
+    subtitle: "One owner, many hands",
+    description: "Work with a senior lead designer backed by a network of specialists to scale your design output."
+  }
+];
+
+function FeaturesSection() {
+  return (
+    <div className="flex flex-col gap-16 w-full">
+      {features.map((feature) => (
+        <FeatureCard key={feature.title} feature={feature} />
+      ))} 
+    </div>
+  )
+}
+
+function FeatureCard({ feature }: { feature: any }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="mb-16 md:h-150 w-full object-cover overflow-hidden">
+        {feature.image} 
+      </div>
+      <div className="text-4xl font-medium">{feature.title}</div>
+      <div className="text-4xl opacity-50 font-medium">{feature.subtitle}</div>
+      <div>
+        {feature.description}
+      </div>
+      <div className="text-2xl">
+        <Button variant="outline">
+          Book A Call
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+function HowItWorksSection() {
+  return (
+    <div className="flex flex-col md:flex-row gap-4 w-full">
+      {howItWorks.map((item) => (
+        <div key={item.title} className={`py-4 h-96 flex flex-col justify-between w-full md:w-1/3 p-4 ${item.color}`}>
+          {item.icon}
+          <div className="flex flex-col gap-2">
+            <div className="text-2xl font-medium">{item.title}</div>
+            <div className="font-medium">{item.description}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="bg-white p-8 flex flex-col gap-24 max-w-7xl mx-auto">
+      <div className="w-full h-16 flex items-center justify-between">
+        <div className="text-2xl font-bold">DESMO</div>
+        <Button variant="outline">
+          Book A Call
+        </Button>
+      </div>
+      {/* Header */}
+      <div className="flex flex-col gap-4">
+        <div className="text-6xl font-medium">Design the way it should be</div>
+        <div className="text-6xl font-medium opacity-50">A subscription design partner to power your business</div> 
+        <div className="py-4">
+          <Button>
+            Book A Call
+          </Button>
+          <div className="pt-2 text-sm opacity-50">Retainers starting at $4,999 / month</div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
+      <HowItWorksSection />
+      <FeaturesSection/>
+      <TestimonialSection />
+      <Footer />
     </div>
   );
 }
